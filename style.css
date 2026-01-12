@@ -1,0 +1,90 @@
+:root {
+    --primary: #2dd4bf;       /* Teal Soft */
+    --primary-dark: #0f766e;
+    --danger: #f87171;        /* Salmon Red */
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #334155;
+}
+
+* { box-sizing: border-box; font-family: 'Poppins', sans-serif; margin: 0; padding: 0; }
+
+body { background: var(--bg); color: var(--text); padding-bottom: 80px; }
+
+header { background: var(--card); padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 10; }
+header h2 { color: var(--primary-dark); font-size: 1.5rem; }
+header p { color: #94a3b8; font-size: 0.9rem; }
+
+.container { padding: 20px; max-width: 500px; margin: 0 auto; }
+
+/* VIEWS */
+.view { display: none; animation: fadeIn 0.3s; }
+.view.active { display: block; }
+@keyframes fadeIn { from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);} }
+
+/* ACTION BUTTONS */
+.action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 25px; }
+.btn-action {
+    background: var(--card); border: none; padding: 20px; border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05); cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    transition: transform 0.1s;
+}
+.btn-action:active { transform: scale(0.95); }
+.btn-food .icon-circle { background: #ecfdf5; color: var(--primary-dark); }
+.btn-reaction .icon-circle { background: #fef2f2; color: #dc2626; }
+.icon-circle { width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+.btn-action span { font-weight: 600; font-size: 0.9rem; }
+
+/* LOG LIST */
+.section-title { font-weight: 600; margin-bottom: 15px; color: #64748b; }
+.log-item {
+    background: var(--card); padding: 15px; border-radius: 12px; margin-bottom: 10px;
+    display: flex; align-items: center; gap: 15px;
+    border-left: 5px solid transparent; box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+    position: relative;
+}
+.log-item.type-food { border-left-color: var(--primary); }
+.log-item.type-reaction { border-left-color: var(--danger); background: #fff1f2; }
+
+.log-time { font-size: 0.8rem; font-weight: 600; color: #94a3b8; min-width: 50px; }
+.log-content h4 { font-size: 1rem; margin-bottom: 2px; }
+.log-content p { font-size: 0.85rem; color: #64748b; }
+.btn-delete { position: absolute; right: 15px; background: none; border: none; color: #cbd5e1; cursor: pointer; }
+.btn-delete:hover { color: var(--danger); }
+
+/* ANALYSIS */
+.analysis-header { text-align: center; margin-bottom: 25px; }
+.suspect-card {
+    background: var(--card); padding: 15px; border-radius: 12px; margin-bottom: 10px;
+    display: flex; justify-content: space-between; align-items: center;
+    border: 1px solid #e2e8f0;
+}
+.suspect-count {
+    background: var(--danger); color: white; padding: 5px 12px; border-radius: 20px;
+    font-size: 0.8rem; font-weight: 600;
+}
+.info-box { background: #e0f2fe; color: #0369a1; padding: 15px; border-radius: 10px; font-size: 0.8rem; margin-top: 20px; }
+
+/* BOTTOM NAV */
+.bottom-nav {
+    position: fixed; bottom: 0; left: 0; width: 100%; height: 70px;
+    background: var(--card); display: flex; justify-content: space-around; align-items: center;
+    border-top: 1px solid #e2e8f0; z-index: 20;
+}
+.nav-item { display: flex; flex-direction: column; align-items: center; font-size: 0.8rem; color: #94a3b8; cursor: pointer; }
+.nav-item.active { color: var(--primary-dark); font-weight: 600; }
+.nav-item i { font-size: 1.2rem; margin-bottom: 4px; }
+
+/* MODALS */
+.modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); justify-content: center; align-items: center; z-index: 50; }
+.modal.open { display: flex; }
+.modal-content { background: white; padding: 25px; width: 90%; max-width: 400px; border-radius: 20px; animation: popUp 0.3s; }
+@keyframes popUp { from{transform:scale(0.9);} to{transform:scale(1);} }
+input, select { width: 100%; padding: 12px; margin: 10px 0 20px; border: 1px solid #cbd5e1; border-radius: 8px; font-family: inherit; }
+.modal-buttons { display: flex; gap: 10px; }
+.modal-buttons button { flex: 1; padding: 12px; border-radius: 8px; border: none; font-weight: 600; cursor: pointer; }
+.btn-save { background: var(--primary); color: white; }
+.btn-save-danger { background: var(--danger); }
+.btn-cancel { background: #f1f5f9; color: #64748b; }
+.severity-options { display: flex; gap: 15px; margin-bottom: 20px; }

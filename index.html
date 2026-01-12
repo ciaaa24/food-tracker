@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skin Journal</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <h2>Skin Journal</h2>
+        <p>Lacak makanan, kenali kulitmu.</p>
+    </header>
+
+    <main class="container">
+        
+        <div id="view-journal" class="view active">
+            
+            <div class="action-grid">
+                <button class="btn-action btn-food" onclick="openModal('modal-food')">
+                    <div class="icon-circle"><i class="fa-solid fa-utensils"></i></div>
+                    <span>Makan</span>
+                </button>
+                <button class="btn-action btn-reaction" onclick="openModal('modal-reaction')">
+                    <div class="icon-circle"><i class="fa-solid fa-face-tired"></i></div>
+                    <span>Ada Reaksi!</span>
+                </button>
+            </div>
+
+            <div class="section-title">Hari Ini</div>
+            <div id="log-list" class="log-container">
+                <div class="empty-state">Belum ada catatan hari ini.</div>
+            </div>
+        </div>
+
+        <div id="view-analysis" class="view">
+            <div class="analysis-header">
+                <h3>🕵️ Detektif Kulit</h3>
+                <p>Makanan yang sering muncul sebelum kamu mengalami reaksi alergi:</p>
+            </div>
+            
+            <div id="suspect-list" class="suspect-container">
+                </div>
+            
+            <div class="info-box">
+                <small><i class="fa-solid fa-circle-info"></i> Analisis didasarkan pada makanan yang dikonsumsi 12 jam sebelum reaksi muncul.</small>
+            </div>
+        </div>
+
+    </main>
+
+    <nav class="bottom-nav">
+        <div class="nav-item active" onclick="switchTab('journal')">
+            <i class="fa-solid fa-book"></i> Jurnal
+        </div>
+        <div class="nav-item" onclick="switchTab('analysis')">
+            <i class="fa-solid fa-chart-pie"></i> Analisis Pola
+        </div>
+    </nav>
+
+    <div id="modal-food" class="modal">
+        <div class="modal-content">
+            <h3>🍽️ Catat Makanan</h3>
+            <input type="text" id="food-name" placeholder="Apa yang kamu makan/minum?">
+            <label>Waktu:</label>
+            <input type="datetime-local" id="food-time">
+            <div class="modal-buttons">
+                <button class="btn-cancel" onclick="closeModal('modal-food')">Batal</button>
+                <button class="btn-save" onclick="addLog('food')">Simpan</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-reaction" class="modal">
+        <div class="modal-content">
+            <h3>🚨 Catat Reaksi</h3>
+            <select id="reaction-type">
+                <option value="Gatal-gatal">Gatal-gatal</option>
+                <option value="Jerawat/Breakout">Jerawat / Breakout</option>
+                <option value="Kemerahan">Kemerahan / Ruam</option>
+                <option value="Bengkak">Bengkak</option>
+                <option value="Sakit Perut">Sakit Perut</option>
+            </select>
+            <label>Seberapa Parah?</label>
+            <div class="severity-options">
+                <input type="radio" name="severity" value="Ringan" id="sev1" checked> <label for="sev1">Ringan</label>
+                <input type="radio" name="severity" value="Sedang" id="sev2"> <label for="sev2">Sedang</label>
+                <input type="radio" name="severity" value="Parah" id="sev3"> <label for="sev3">Parah</label>
+            </div>
+            <label>Waktu Muncul:</label>
+            <input type="datetime-local" id="reaction-time">
+            <div class="modal-buttons">
+                <button class="btn-cancel" onclick="closeModal('modal-reaction')">Batal</button>
+                <button class="btn-save btn-save-danger" onclick="addLog('reaction')">Simpan Reaksi</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
